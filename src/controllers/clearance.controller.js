@@ -151,7 +151,7 @@ export const getAllClearances = async (req, res) => {
     const clearances = await ClearanceApplication.find()
       .populate("user_id", "-password")
       .populate("station_id")
-      .sort({ createdAt: -1 });
+      .sort({ created_at: -1 });
 
     // Populate payment method details
     const clearancesWithPayment = await Promise.all(
